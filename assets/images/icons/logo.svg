@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer Tech Hexagon Grid Structure -->
+  <path d="M256 32L448 144V368L256 480L64 368V144L256 32Z" stroke="url(#cyberGradient)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Geometric Tech Facets -->
+  <path d="M256 32V256L448 368" stroke="url(#cyberGradient)" stroke-width="8" stroke-opacity="0.4" stroke-linecap="round"/>
+  <path d="M64 144L256 256L64 368" stroke="url(#cyberGradient)" stroke-width="8" stroke-opacity="0.4" stroke-linecap="round"/>
+  
+  <!-- Glowing Floating Core Matrix -->
+  <path d="M256 128L368 192V320L256 384L144 320V192L256 128Z" fill="url(#coreGradient)" filter="url(#coreGlow)"/>
+  
+  <!-- Inner Dynamic Quantum Node -->
+  <circle cx="256" cy="256" r="24" fill="#FFFFFF" filter="url(#innerGlow)"/>
+
+  <!-- Hardware Effects Engine Definitions -->
+  <defs>
+    <linearGradient id="cyberGradient" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#4F8CFF"/>
+      <stop offset="100%" stop-color="#8A5CFF"/>
+    </linearGradient>
+    
+    <linearGradient id="coreGradient" x1="144" y1="128" x2="368" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F8CFF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#8A5CFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FF4FD8" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <filter id="coreGlow" x="124" y="108" width="264" height="296" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    
+    <filter id="innerGlow" x="220" y="220" width="72" height="72" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+</svg>
