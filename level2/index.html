@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognifyz Technologies - Web Developer Internship</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor-follower"></div>
+
+    <div class="aurora-bg-container">
+        <div class="aurora-blob aurora-blob-1"></div>
+        <div class="aurora-blob aurora-blob-2"></div>
+        <div class="aurora-blob aurora-blob-3"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo-wrapper">
+                <span class="loader-logo-text">COGNIFYZ</span>
+                <div class="loader-logo-glow"></div>
+            </div>
+            <div class="loader-progress-track">
+                <div class="loader-progress-bar" id="loaderBar"></div>
+            </div>
+            <div class="loader-status-text">Initializing Premium Workspace...</div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <svg class="nav-logo-svg me-2" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.6)); display: inline-block; vertical-align: middle;">
+                    <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="url(#coreGradient)" opacity="0.8"/>
+                    <circle cx="16" cy="16" r="2.5" fill="#FFFFFF"/>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00F5FF" />
+                            <stop offset="50%" stop-color="#4F8CFF" />
+                            <stop offset="100%" stop-color="#8A5CFF" />
+                        </linearGradient>
+                        <linearGradient id="coreGradient" x1="9" y1="8" x2="23" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#4F8CFF" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#FF4FD8" stop-opacity="0.8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="brand-text">COGNIFYZ</span>
+            </a>
+            <button class="navbar-toggler custom-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#overview">Overview</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#timeline">Timeline</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-cta-wrapper">
+                    <button class="btn-magnetic btn-glow-primary" onclick="document.getElementById('contact').scrollIntoView();">Apply Now <i class="fa-solid fa-arrow-trend-up ms-1"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section position-relative overflow-hidden d-flex align-items-center">
+        <div class="container position-relative z-index-2">
+            <div class="row align-items-center min-vh-100 pt-5">
+                <div class="col-lg-7 text-start">
+                    <div class="hero-badge mb-3" data-aos="fade-right">
+                        <span class="badge-dot"></span> Elevate Your Engineering Horizon
+                    </div>
+                    <h1 class="hero-title mb-4" data-aos="fade-up" data-aos-delay="100">
+                        Web Developer Internship Opportunities at <span class="text-gradient-primary">Cognifyz Technologies</span>
+                    </h1>
+                    <div class="typing-container mb-4" data-aos="fade-up" data-aos-delay="200">
+                        <span class="static-txt">Master modern stack deployment with</span> <span id="typed-target" class="text-gradient-secondary"></span>
+                    </div>
+                    <p class="hero-description mb-5" data-aos="fade-up" data-aos-delay="300">
+                        Bridge the gap between theoretical computing structures and elite industry deployment. Build, scale, and optimize low-latency applications alongside senior technical mentors within our specialized remote ecosystem.
+                    </p>
+                    <div class="hero-actions d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="400">
+                        <button class="btn-magnetic btn-glow-primary px-4 py-3" onclick="document.getElementById('contact').scrollIntoView();">Apply For Internship</button>
+                        <button class="btn-magnetic btn-glass px-4 py-3" onclick="document.getElementById('overview').scrollIntoView();">Explore Program Structure</button>
+                    </div>
+                    <div class="hero-stats-row row mt-5 pt-4 g-4" data-aos="fade-up" data-aos-delay="500">
+                        <div class="col-4 col-md-3">
+                            <h3 class="stat-number text-gradient-cyan counter-element" data-target="500">0</h3>
+                            <p class="stat-label">Active Engineers</p>
+                        </div>
+                        <div class="col-4 col-md-3">
+                            <h3 class="stat-number text-gradient-pink counter-element" data-target="25">0</h3>
+                            <p class="stat-label">Live Systems</p>
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <h3 class="stat-number text-white">100%</h3>
+                            <p class="stat-label">Production Hands-on</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 position-relative mt-5 mt-lg-0 text-center" data-aos="zoom-in-up" data-aos-delay="200">
+                    <div class="hero-image-wrapper scene-tilt" data-tilt data-tilt-max="10" data-tilt-glare="true" data-tilt-max-glare="0.3">
+                        <div class="glow-underlay"></div>
+                        <img src="../assets/images/hero.jpg" alt="Developer Workstation Dashboard" class="img-fluid hero-main-img">
+                        <div class="floating-tech-card tech-card-1 floating-animation-slow">
+                            <i class="fa-brands fa-html5 text-orange"></i>
+                            <span>Semantic Markup</span>
+                        </div>
+                        <div class="floating-tech-card tech-card-2 floating-animation-fast">
+                            <i class="fa-brands fa-js text-yellow"></i>
+                            <span>Asynchronous JS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="mouse-scroll-indicator">
+            <span class="mouse-wheel"></span>
+        </div>
+        <div class="svg-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" class="shape-fill-path"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="marquee-section py-5 bg-darker-matte">
+        <div class="container-fluid overflow-hidden position-relative px-0">
+            <div class="marquee-fade-left"></div>
+            <div class="marquee-fade-right"></div>
+            <div class="infinite-marquee-track">
+                <div class="marquee-group">
+                    <div class="marquee-item"><i class="fa-brands fa-google me-2"></i> Google</div>
+                    <div class="marquee-item"><i class="fa-brands fa-microsoft me-2"></i> Microsoft</div>
+                    <div class="marquee-item"><i class="fa-brands fa-amazon me-2"></i> Amazon</div>
+                    <div class="marquee-item"><i class="fa-brands fa-apple me-2"></i> Apple</div>
+                    <div class="marquee-item"><i class="fa-brands fa-meta me-2"></i> Meta</div>
+                    <div class="marquee-item"><i class="fa-brands fa-node-js me-2"></i> IBM Cloud</div>
+                    <div class="marquee-item"><i class="fa-brands fa-oracle me-2"></i> Oracle</div>
+                    <div class="marquee-item"><i class="fa-brands fa-intel me-2"></i> Intel</div>
+                </div>
+                <div class="marquee-group" aria-hidden="true">
+                    <div class="marquee-item"><i class="fa-brands fa-google me-2"></i> Google</div>
+                    <div class="marquee-item"><i class="fa-brands fa-microsoft me-2"></i> Microsoft</div>
+                    <div class="marquee-item"><i class="fa-brands fa-amazon me-2"></i> Amazon</div>
+                    <div class="marquee-item"><i class="fa-brands fa-apple me-2"></i> Apple</div>
+                    <div class="marquee-item"><i class="fa-brands fa-meta me-2"></i> Meta</div>
+                    <div class="marquee-item"><i class="fa-brands fa-node-js me-2"></i> IBM Cloud</div>
+                    <div class="marquee-item"><i class="fa-brands fa-oracle me-2"></i> Oracle</div>
+                    <div class="marquee-item"><i class="fa-brands fa-intel me-2"></i> Intel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="overview-section py-6 position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Architecting Digital Frontiers</h2>
+                <p class="section-subtitle">A high-performance training grounds for forward-thinking developer minds.</p>
+            </div>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="overview-image-frame position-relative">
+                        <div class="frame-decor decor-top"></div>
+                        <img src="../assets/images/about.jpg" alt="Technical Collaborative Architecture Session" class="img-fluid rounded-4 overview-main-img">
+                        <div class="frame-decor decor-bottom"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="overview-content-card glass-panel p-5">
+                        <h3 class="mb-4 text-white text-space-grotesk">Program Core Architecture</h3>
+                        <p class="text-gray mb-4">
+                            This remote internship framework exposes you directly to production codebases and strict software engineering guidelines. You will move past elementary design paradigms to deploy robust applications utilizing semantic structuring, low-latency UI architecture, and modular client-side scripting ecosystems.
+                        </p>
+                        <div class="overview-spec-grid row g-4">
+                            <div class="col-sm-6 d-flex align-items-start gap-3">
+                                <div class="spec-icon-wrapper text-cyan"><i class="fa-solid fa-hourglass-half"></i></div>
+                                <div>
+                                    <h5 class="spec-title text-white">Adaptive Duration</h5>
+                                    <p class="spec-desc text-gray">Flexible Structured Phases</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-start gap-3">
+                                <div class="spec-icon-wrapper text-primary"><i class="fa-solid fa-network-wired"></i></div>
+                                <div>
+                                    <h5 class="spec-title text-white">Ecosystem Deployment</h5>
+                                    <p class="spec-desc text-gray">100% Remote Architecture</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-start gap-3">
+                                <div class="spec-icon-wrapper text-secondary"><i class="fa-solid fa-user-shield"></i></div>
+                                <div>
+                                    <h5 class="spec-title text-white">Elite Mentorship</h5>
+                                    <p class="spec-desc text-gray">Direct Engineering Code-Reviews</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex align-items-start gap-3">
+                                <div class="spec-icon-wrapper text-pink"><i class="fa-solid fa-file-signature"></i></div>
+                                <div>
+                                    <h5 class="spec-title text-white">Verified Credentials</h5>
+                                    <p class="spec-desc text-gray">Cryptographic Evaluation Registry</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section py-6 position-relative bg-darker-matte">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Ecosystem Capabilities</h2>
+                <p class="section-subtitle">Every building block is designed to advance your programmatic capabilities into senior engineering tiers.</p>
+            </div>
+            
+            <div class="bento-grid">
+                <div class="bento-card bento-lg glass-panel feature-spotlight" data-aos="fade-up" data-tilt data-tilt-max="6">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content d-flex flex-column h-100 justify-content-between">
+                        <div class="bento-top">
+                            <div class="bento-icon-box text-gradient-primary mb-4"><i class="fa-solid fa-cubes-stacked"></i></div>
+                            <h3 class="bento-title text-white">Enterprise Production Projects</h3>
+                            <p class="bento-desc text-gray">Step out of sandbox environments. You will construct modular interfaces, implement asynchronous optimization matrices, and handle real application state mechanisms engineered to scale smoothly under multi-user traffic profiles.</p>
+                        </div>
+                        <div class="bento-visual mt-4 overflow-hidden rounded-3">
+                            <img src="../assets/images/coding.jpg" alt="Production Data Infrastructure Visual" class="img-fluid bento-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-card bento-md glass-panel feature-spotlight" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="8">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon-box text-gradient-secondary mb-4"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h3 class="bento-title text-white">Direct Engineering Reviews</h3>
+                        <p class="bento-desc text-gray">Collaborate via deep-dive asynchronous code reviews. Learn to optimize structural assets, adhere to performance standards, and structure readable logic systems according to rigorous corporate design specs.</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bento-md glass-panel feature-spotlight" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="8">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon-box text-gradient-cyan mb-4"><i class="fa-solid fa-laptop-house"></i></div>
+                        <h3 class="bento-title text-white">Sovereign Remote Execution</h3>
+                        <p class="bento-desc text-gray">Operate using asynchronous modern sprints. Build enterprise production workflows from anywhere in the world with specialized structural toolkits designed to sustain high delivery metrics across global agile development schedules.</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bento-lg glass-panel feature-spotlight" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="6">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content d-flex flex-column h-100 justify-content-between">
+                        <div class="bento-top">
+                            <div class="bento-icon-box text-gradient-pink mb-4"><i class="fa-solid fa-award"></i></div>
+                            <h3 class="bento-title text-white">Cryptographic Career Verification</h3>
+                            <p class="bento-desc text-gray">Receive verified digital documentation highlighting your performance, mastered technologies, and completed tasks. Share verifiable proof of engineering competency instantly with potential tech recruiters or academic institutions globally.</p>
+                        </div>
+                        <div class="bento-visual mt-4 overflow-hidden rounded-3">
+                            <img src="../assets/images/ai.jpg" alt="Secure Verification Ledger Representation" class="img-fluid bento-img">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-card bento-sm glass-panel feature-spotlight" data-aos="fade-up" data-aos-delay="400" data-tilt data-tilt-max="10">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon-box text-gradient-primary mb-3"><i class="fa-solid fa-rocket"></i></div>
+                        <h4 class="bento-title text-white text-space-grotesk">Accelerated Trajectory</h4>
+                        <p class="bento-desc text-gray fs-14">Accelerate your journey into senior developer positions with highly practical engineering tracks.</p>
+                    </div>
+                </div>
+
+                <div class="bento-card bento-sm glass-panel feature-spotlight" data-aos="fade-up" data-aos-delay="500" data-tilt data-tilt-max="10">
+                    <div class="bento-glow-tracker"></div>
+                    <div class="bento-content">
+                        <div class="bento-icon-box text-gradient-cyan mb-3"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h4 class="bento-title text-white text-space-grotesk">Deep Structural Mastery</h4>
+                        <p class="bento-desc text-gray fs-14">Master fundamental structural elements, asset configuration, and optimized rendering logic paths.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="qualifications" class="qualifications-section py-6 position-relative">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="section-header text-start mb-4">
+                        <h2 class="section-title">Baseline Technical Requirements</h2>
+                        <p class="section-subtitle text-start">We build real engineering systems. Candidates should have a solid foundation in these core web technologies to hit the ground running.</p>
+                    </div>
+                    <div class="qualifications-decor-element d-none d-lg-block position-relative">
+                        <div class="glow-orb-sm background-blur-md"></div>
+                        <i class="fa-solid fa-code-branch tech-giant-icon floating-animation-slow"></i>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="qualifications-interactive-list d-flex flex-column gap-3">
+                        <div class="qualification-item-card glass-panel feature-spotlight p-4 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qual-icon-box text-orange"><i class="fa-brands fa-html5"></i></div>
+                                <div>
+                                    <h5 class="qual-title text-white mb-0">Semantic HTML5 Structures</h5>
+                                    <p class="qual-meta text-gray mb-0">Document hierarchy & accessibility models</p>
+                                </div>
+                            </div>
+                            <div class="qual-checkbox-status checked"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="qualification-item-card glass-panel feature-spotlight p-4 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qual-icon-box text-primary"><i class="fa-brands fa-css3-alt"></i></div>
+                                <div>
+                                    <h5 class="qual-title text-white mb-0">Advanced CSS3 Layout Architectures</h5>
+                                    <p class="qual-meta text-gray mb-0">Flexbox modules, CSS Grid layouts, and responsive media controls</p>
+                                </div>
+                            </div>
+                            <div class="qual-checkbox-status checked"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="qualification-item-card glass-panel feature-spotlight p-4 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qual-icon-box text-yellow"><i class="fa-brands fa-js"></i></div>
+                                <div>
+                                    <h5 class="qual-title text-white mb-0">Asynchronous JavaScript Engine Core</h5>
+                                    <p class="qual-meta text-gray mb-0">DOM manipulations, event loops, and native API consumption</p>
+                                </div>
+                            </div>
+                            <div class="qual-checkbox-status checked"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="qualification-item-card glass-panel feature-spotlight p-4 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qual-icon-box text-white"><i class="fa-brands fa-git-alt text-orange-red"></i></div>
+                                <div>
+                                    <h5 class="qual-title text-white mb-0">Git Version Infrastructure</h5>
+                                    <p class="qual-meta text-gray mb-0">Branching topologies, pull requests, and commit discipline</p>
+                                </div>
+                            </div>
+                            <div class="qual-checkbox-status checked"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="qualification-item-card glass-panel feature-spotlight p-4 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="qual-icon-box text-cyan"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                                <div>
+                                    <h5 class="qual-title text-white mb-0">Responsive UI/UX Sensibilities</h5>
+                                    <p class="qual-meta text-gray mb-0">Adapting layout frameworks across complex device environments</p>
+                                </div>
+                            </div>
+                            <div class="qual-checkbox-status checked"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="timeline-section py-6 bg-darker-matte position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">The Engineering Path</h2>
+                <p class="section-subtitle">A transparent timeline detailing your path from initial onboarding to final structural graduation.</p>
+            </div>
+            <div class="vertical-timeline-container position-relative">
+                <div class="timeline-center-spine"></div>
+                
+                <div class="timeline-block-item d-flex flex-column flex-md-row alignment-marker-left mb-5" data-aos="fade-right">
+                    <div class="timeline-node-checkpoint"><i class="fa-solid fa-file-invoice"></i></div>
+                    <div class="timeline-card-panel glass-panel p-4 ms-md-auto me-md-4 text-start text-md-end-custom">
+                        <span class="step-counter text-gradient-primary">Phase 01</span>
+                        <h4 class="text-white my-2">Application Screening</h4>
+                        <p class="text-gray mb-0">Submit your GitHub profile, past development experiments, and core system credentials via our tracking gateway. Our technical screening team assesses code hygiene and entry proficiency levels within 48 hours.</p>
+                    </div>
+                    <div class="timeline-spacer-box d-none d-md-block"></div>
+                </div>
+
+                <div class="timeline-block-item d-flex flex-column flex-md-row-reverse alignment-marker-right mb-5" data-aos="fade-left">
+                    <div class="timeline-node-checkpoint"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="timeline-card-panel glass-panel p-4 me-md-auto ms-md-4 text-start">
+                        <span class="step-counter text-gradient-secondary">Phase 02</span>
+                        <h4 class="text-white my-2">Selection & Core Onboarding</h4>
+                        <p class="text-gray mb-0">Accepted engineering profiles receive active sandbox infrastructure access, structural style keys, and integration routes into our collaborative workspace channels.</p>
+                    </div>
+                    <div class="timeline-spacer-box d-none d-md-block"></div>
+                </div>
+
+                <div class="timeline-block-item d-flex flex-column flex-md-row alignment-marker-left mb-5" data-aos="fade-right">
+                    <div class="timeline-node-checkpoint"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div class="timeline-card-panel glass-panel p-4 ms-md-auto me-md-4 text-start text-md-end-custom">
+                        <span class="step-counter text-gradient-cyan">Phase 03</span>
+                        <h4 class="text-white my-2">Deep Tech Adaptation</h4>
+                        <p class="text-gray mb-0">Learn to build advanced responsive systems, manage rendering lifecycles, configure client-side optimizations, and implement high-performance animation arrays under strict real-world constraints.</p>
+                    </div>
+                    <div class="timeline-spacer-box d-none d-md-block"></div>
+                </div>
+
+                <div class="timeline-block-item d-flex flex-column flex-md-row-reverse alignment-marker-right mb-5" data-aos="fade-left">
+                    <div class="timeline-node-checkpoint"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="timeline-card-panel glass-panel p-4 me-md-auto ms-md-4 text-start">
+                        <span class="step-counter text-gradient-pink">Phase 04</span>
+                        <h4 class="text-white my-2">Live Production Sprints</h4>
+                        <p class="text-gray mb-0">Take ownership of user-facing components. Build out real-world modules, optimize cross-browser visual fidelity, and resolve real rendering anomalies via collaborative git processes.</p>
+                    </div>
+                    <div class="timeline-spacer-box d-none d-md-block"></div>
+                </div>
+
+                <div class="timeline-block-item d-flex flex-column flex-md-row alignment-marker-left" data-aos="fade-right">
+                    <div class="timeline-node-checkpoint"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="timeline-card-panel glass-panel p-4 ms-md-auto me-md-4 text-start text-md-end-custom">
+                        <span class="step-counter text-gradient-primary">Phase 05</span>
+                        <h4 class="text-white my-2">Evaluation & Credentials Graduation</h4>
+                        <p class="text-gray mb-0">Conclude with a rigorous code review session with our senior engineers. Graduate with cryptographic internship credentials and structured job placement evaluation support.</p>
+                    </div>
+                    <div class="timeline-spacer-box d-none d-md-block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="statistics-track-section py-6 position-relative overflow-hidden">
+        <div class="container position-relative z-index-2">
+            <div class="row text-center g-4">
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-counter-card glass-panel p-4">
+                        <h2 class="stat-big-number text-gradient-primary"><span class="counter-element" data-target="500">0</span>+</h2>
+                        <p class="stat-description-label text-gray text-space-grotesk mb-0">Engineers Trained</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-counter-card glass-panel p-4">
+                        <h2 class="stat-big-number text-gradient-secondary"><span class="counter-element" data-target="25">0</span>+</h2>
+                        <p class="stat-description-label text-gray text-space-grotesk mb-0">Production Systems Developed</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-counter-card glass-panel p-4">
+                        <h2 class="stat-big-number text-gradient-cyan"><span class="counter-element" data-target="50">0</span>+</h2>
+                        <p class="stat-description-label text-gray text-space-grotesk mb-0">Engineering Mentors</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="stat-counter-card glass-panel p-4">
+                        <h2 class="stat-big-number text-gradient-pink"><span class="counter-element" data-target="100">0</span>%</h2>
+                        <p class="stat-description-label text-gray text-space-grotesk mb-0">Placement Assistance Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section py-6 bg-darker-matte position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">The Digital Workspace</h2>
+                <p class="section-subtitle">Take a virtual tour through our development ecosystems, remote hackathons, and global sync sessions.</p>
+            </div>
+            
+            <div class="gallery-layout-grid">
+                <div class="gallery-item item-row-span-2" data-aos="fade-up" onclick="openLightbox('../assets/images/workspace.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/workspace.jpg" alt="Collaborative Engineering Laboratory" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>Development Command Center</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox('../assets/images/coding.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/coding.jpg" alt="Production Review Dashboard Interface" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>Asynchronous Architecture Alignment</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox('../assets/images/gallery.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/gallery.jpg" alt="Remote Code Hackathon Session" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>Collaborative Sprint Hackathons</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item item-col-span-2" data-aos="fade-up" data-aos-delay="300" onclick="openLightbox('../assets/images/ai.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/ai.jpg" alt="Advanced Neural Compute Optimization" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>AI System Adaptations</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400" onclick="openLightbox('../assets/images/about.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/about.jpg" alt="Corporate Strategy Meetingroom" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>Strategic Product Ecosystem Planning</span></div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500" onclick="openLightbox('../assets/images/team.jpg')">
+                    <div class="gallery-img-container">
+                        <img src="../assets/images/team.jpg" alt="Engineering Standup Sync" class="gallery-img">
+                        <div class="gallery-overlay-caption"><span>Cross-Functional Sync Sessions</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="customLightbox" class="custom-lightbox-overlay" onclick="closeLightbox()">
+            <span class="lightbox-close-btn">&times;</span>
+            <img class="custom-lightbox-content" id="lightboxTargetImg" alt="Enlarged Core Document View">
+            <div id="lightboxCaption">Workspace Environment Matrix Preview</div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section py-6 position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Alumni Field Reports</h2>
+                <p class="section-subtitle">Hear directly from software engineers who scaled their skills inside our production tracks.</p>
+            </div>
+            
+            <div class="testimonial-carousel-wrapper position-relative overflow-hidden" data-aos="fade-up">
+                <div class="testimonial-track-slider d-flex" id="testimonialSlider">
+                    <div class="testimonial-slide-card glass-panel p-5 flex-shrink-0">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="alumni-avatar-frame">
+                                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=120&h=120" alt="Alumni Portrait - Aarav Mehta" class="alumni-img">
+                            </div>
+                            <div>
+                                <h5 class="alumni-name text-white mb-1">Aarav Mehta</h5>
+                                <p class="alumni-role text-cyan mb-0">Frontend Engineer at Razorpay</p>
+                            </div>
+                        </div>
+                        <div class="rating-stars-row text-yellow mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text text-gray italic-style">
+                            "The engineering environment at Cognifyz completely reshaped how I write front-end code. Moving beyond basic layouts to manage live UI rendering pipelines gave me a massive advantage in modern tech interviews."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-slide-card glass-panel p-5 flex-shrink-0">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="alumni-avatar-frame">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=120&h=120" alt="Alumni Portrait - Priya Sharma" class="alumni-img">
+                            </div>
+                            <div>
+                                <h5 class="alumni-name text-white mb-1">Priya Sharma</h5>
+                                <p class="alumni-role text-secondary mb-0">UI Architect at TCS Enterprise</p>
+                            </div>
+                        </div>
+                        <div class="rating-stars-row text-yellow mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text text-gray italic-style">
+                            "Having my code directly reviewed by senior technical experts fixed years of bad habits in just weeks. The asynchronous git workflows reflect enterprise software development perfectly."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-slide-card glass-panel p-5 flex-shrink-0">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="alumni-avatar-frame">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=120&h=120" alt="Alumni Portrait - Rohan Das" class="alumni-img">
+                            </div>
+                            <div>
+                                <h5 class="alumni-name text-white mb-1">Rohan Das</h5>
+                                <p class="alumni-role text-pink mb-0">Systems Specialist at Capgemini</p>
+                            </div>
+                        </div>
+                        <div class="rating-stars-row text-yellow mb-3">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text text-gray italic-style">
+                            "The bento-grid dashboards and responsive design problems we resolved were highly challenging. This program provides real engineering experience, far beyond typical academic assignments."
+                        </p>
+                    </div>
+                </div>
+
+                <button class="carousel-nav-btn nav-btn-left" id="btnPrevTestimonial" aria-label="Previous Testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="carousel-nav-btn nav-btn-right" id="btnNextTestimonial" aria-label="Next Testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section py-6 bg-darker-matte position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">System Architecture FAQs</h2>
+                <p class="section-subtitle">Answering foundational questions regarding application pathways and operational protocols.</p>
+            </div>
+            <div class="faq-accordion-wrapper max-width-800 mx-auto" data-aos="fade-up">
+                
+                <div class="faq-accordion-item glass-panel mb-3">
+                    <button class="faq-accordion-trigger d-flex align-items-center justify-content-between p-4 w-100 text-start">
+                        <span class="faq-question text-white">What structural deliverables determine graduation verification?</span>
+                        <span class="faq-icon-indicator"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-accordion-content-panel">
+                        <div class="p-4 pt-0 text-gray">
+                            Graduation verification requires completing all assigned feature modules, maintaining clean version history with clear commits, optimizing client-side performance, and passing a final code-quality review with senior engineers.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-item glass-panel mb-3">
+                    <button class="faq-accordion-trigger d-flex align-items-center justify-content-between p-4 w-100 text-start">
+                        <span class="faq-question text-white">Can the internship timeline be balanced with regular university courses?</span>
+                        <span class="faq-icon-indicator"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-accordion-content-panel">
+                        <div class="p-4 pt-0 text-gray">
+                            Yes, the program uses asynchronous work schedules. While sprint dates are fixed, you can allocate your weekly hours around your existing university classes or academic commitments.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-item glass-panel mb-3">
+                    <button class="faq-accordion-trigger d-flex align-items-center justify-content-between p-4 w-100 text-start">
+                        <span class="faq-question text-white">How do remote communication channels operate within the team?</span>
+                        <span class="faq-icon-indicator"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-accordion-content-panel">
+                        <div class="p-4 pt-0 text-gray">
+                            Our team communicates via centralized workspace platforms, structured git commit discussion threads, and documented markdown files to mirror real-world engineering teams.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-accordion-item glass-panel mb-3">
+                    <button class="faq-accordion-trigger d-flex align-items-center justify-content-between p-4 w-100 text-start">
+                        <span class="faq-question text-white">Are there associated platform fees for processing structural verification registries?</span>
+                        <span class="faq-icon-indicator"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-accordion-content-panel">
+                        <div class="p-4 pt-0 text-gray">
+                            Our technical evaluation pathways and basic internship registrations are fully supported by Cognifyz Technologies. No payment metrics are requested from student developers at any point during active sprints.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section py-6 position-relative">
+        <div class="container">
+            <div class="section-header text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Initialize Your Application</h2>
+                <p class="section-subtitle">Secure your place in an elite engineering sprint. Fill out your details below to begin.</p>
+            </div>
+            <div class="row g-5 max-width-1100 mx-auto align-items-stretch">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="contact-meta-card glass-panel p-5 h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="text-white text-space-grotesk mb-4">Direct Connection Matrix</h4>
+                            <div class="meta-info-item d-flex align-items-center gap-3 mb-4">
+                                <div class="meta-icon-box text-cyan"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <div>
+                                    <span class="meta-label text-gray d-block fs-12">Engineering Inquiries</span>
+                                    <a href="mailto:contact@cognifyz.com" class="meta-value text-white text-decoration-none">contact@cognifyz.com</a>
+                                </div>
+                            </div>
+                            <div class="meta-info-item d-flex align-items-center gap-3 mb-4">
+                                <div class="meta-icon-box text-primary"><i class="fa-solid fa-headset"></i></div>
+                                <div>
+                                    <span class="meta-label text-gray d-block fs-12">Support Lines</span>
+                                    <span class="meta-value text-white">+91 98765 43210</span>
+                                </div>
+                            </div>
+                            <div class="meta-info-item d-flex align-items-center gap-3 mb-4">
+                                <div class="meta-icon-box text-secondary"><i class="fa-solid fa-globe"></i></div>
+                                <div>
+                                    <span class="meta-label text-gray d-block fs-12">Corporate Domain</span>
+                                    <a href="https://cognifyz.com" target="_blank" class="meta-value text-white text-decoration-none">www.cognifyz.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-channels-block pt-4 border-top border-secondary-subtle">
+                            <h6 class="text-white mb-3 text-uppercase fs-12 tracking-wide">Secure Linkways</h6>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="social-meta-btn text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="social-meta-btn text-white"><i class="fa-brands fa-github"></i></a>
+                                <a href="#" class="social-meta-btn text-white"><i class="fa-brands fa-twitter"></i></a>
+                                <a href="#" class="social-meta-btn text-white"><i class="fa-brands fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <form class="contact-interactive-form glass-panel p-5 h-100" id="applicationForm" onsubmit="handleFormSubmission(event)">
+                        <h4 class="text-white text-space-grotesk mb-4">Registration Terminal</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="input-glow-group position-relative">
+                                    <input type="text" class="form-control-custom w-100" id="applicantName" placeholder=" " required>
+                                    <label for="applicantName" class="form-label-custom">Full Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="input-glow-group position-relative">
+                                    <input type="email" class="form-control-custom w-100" id="applicantEmail" placeholder=" " required>
+                                    <label for="applicantEmail" class="form-label-custom">Email Address</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-glow-group position-relative">
+                                    <input type="url" class="form-control-custom w-100" id="applicantGithub" placeholder=" " required>
+                                    <label for="applicantGithub" class="form-label-custom">GitHub Profile Repository URL</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-glow-group position-relative">
+                                    <textarea class="form-control-custom w-100 textarea-style" id="applicantStatement" rows="4" placeholder=" " required></textarea>
+                                    <label for="applicantStatement" class="form-label-custom">Statement of Engineering Intent</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="w-100 btn-magnetic btn-glow-primary py-3">Transmit Application Payload <i class="fa-solid fa-paper-plane ms-2"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-component py-5 position-relative overflow-hidden border-top border-dark">
+        <div class="container position-relative z-index-2">
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand-wrap mb-3">
+                        <span class="text-white font-space-grotesk h4 fw-bold tracking-wide">COGNIFYZ</span>
+                    </div>
+                    <p class="text-gray mb-4">
+                        Setting global standards for remote developer internships and technical credential registry management.
+                    </p>
+                    <form class="newsletter-form-custom position-relative" onsubmit="event.preventDefault(); alert('Subscribed to corporate technical dispatches.');">
+                        <input type="email" class="form-control-custom newsletter-input w-100" placeholder="Technical Dispatches Email" required>
+                        <button type="submit" class="newsletter-submit-btn"><i class="fa-solid fa-arrow-right-long"></i></button>
+                    </form>
+                </div>
+                <div class="col-lg-2 col-6 col-md-3 ms-lg-auto">
+                    <h6 class="text-white text-space-grotesk mb-3">Ecosystem Tracks</h6>
+                    <ul class="list-unstyled footer-links-list d-flex flex-column gap-2">
+                        <li><a href="#hero">Core Platform</a></li>
+                        <li><a href="#overview">Architecture Overview</a></li>
+                        <li><a href="#features">Bento Engineering</a></li>
+                        <li><a href="#qualifications">Baseline Checks</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6 col-md-3">
+                    <h6 class="text-white text-space-grotesk mb-3">Corporate Links</h6>
+                    <ul class="list-unstyled footer-links-list d-flex flex-column gap-2">
+                        <li><a href="https://cognifyz.com" target="_blank">Corporate Site</a></li>
+                        <li><a href="#faq">System Support</a></li>
+                        <li><a href="#">Privacy Framework</a></li>
+                        <li><a href="#">Terms of Deployment</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-base-row d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 border-top border-dark-subtle">
+                <p class="copyright-text text-gray mb-0 fs-14">
+                    &copy; 2026 <span class="text-white">Cognifyz Technologies</span>. All rights reserved. Architected for peak front-end performance execution.
+                </p>
+                <div class="footer-meta-stamps text-gray fs-12 mt-3 mt-sm-0">
+                    <span class="me-3"><i class="fa-solid fa-shield-halved text-cyan"></i> Secure TLS 1.3</span>
+                    <span><i class="fa-solid fa-bolt text-pink"></i> Performance Optimized</span>
+                </div>
+            </div>
+        </div>
+        
+        <button id="backToTopBtn" class="back-to-top-floating btn-magnetic" aria-label="Return to top of page">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

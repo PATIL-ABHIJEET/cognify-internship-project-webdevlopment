@@ -46,7 +46,22 @@
     <nav class="navbar navbar-expand-lg fixed-top custom-navbar" id="mainNavbar">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="assets/images/icons/logo.svg" alt="Cognifyz Logo" class="nav-logo-img me-2">
+                <svg class="nav-logo-svg me-2" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.6)); display: inline-block; vertical-align: middle;">
+                    <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="url(#coreGradient)" opacity="0.8"/>
+                    <circle cx="16" cy="16" r="2.5" fill="#FFFFFF"/>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00F5FF" />
+                            <stop offset="50%" stop-color="#4F8CFF" />
+                            <stop offset="100%" stop-color="#8A5CFF" />
+                        </linearGradient>
+                        <linearGradient id="coreGradient" x1="9" y1="8" x2="23" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#4F8CFF" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#FF4FD8" stop-opacity="0.8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
                 <span class="brand-text">COGNIFYZ</span>
             </a>
             <button class="navbar-toggler custom-hamburger" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,8 +90,9 @@
         <div class="container position-relative z-index-2">
             <div class="row align-items-center min-vh-100 pt-5">
                 <div class="col-lg-7 text-start">
-                    <div class="hero-badge mb-3" data-aos="fade-right">
-                        <span class="badge-dot"></span> Elevate Your Engineering Horizon
+                    <div class="hero-badge mb-3" data-aos="fade-right" style="border-color: var(--pink-accent); color: var(--pink-accent);">
+                        <span class="badge-dot" style="background-color: var(--pink-accent); box-shadow: 0 0 10px var(--pink-accent);"></span> 
+                        [Level 3 Final Graduation] Advanced Media Engineering & Full Presentation
                     </div>
                     <h1 class="hero-title mb-4" data-aos="fade-up" data-aos-delay="100">
                         Web Developer Internship Opportunities at <span class="text-gradient-primary">Cognifyz Technologies</span>
@@ -109,7 +125,7 @@
                 <div class="col-lg-5 position-relative mt-5 mt-lg-0 text-center" data-aos="zoom-in-up" data-aos-delay="200">
                     <div class="hero-image-wrapper scene-tilt" data-tilt data-tilt-max="10" data-tilt-glare="true" data-tilt-max-glare="0.3">
                         <div class="glow-underlay"></div>
-                        <img src="assets/images/hero.jpg" alt="Developer Workstation Dashboard" class="img-fluid hero-main-img">
+                        <img src="../assets/images/hero.jpg" alt="Developer Workstation Dashboard" class="img-fluid hero-main-img">
                         <div class="floating-tech-card tech-card-1 floating-animation-slow">
                             <i class="fa-brands fa-html5 text-orange"></i>
                             <span>Semantic Markup</span>
@@ -171,7 +187,7 @@
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="overview-image-frame position-relative">
                         <div class="frame-decor decor-top"></div>
-                        <img src="assets/images/about.jpg" alt="Technical Collaborative Architecture Session" class="img-fluid rounded-4 overview-main-img">
+                        <img src="../assets/images/about.jpg" alt="Technical Collaborative Architecture Session" class="img-fluid rounded-4 overview-main-img">
                         <div class="frame-decor decor-bottom"></div>
                     </div>
                 </div>
@@ -234,7 +250,7 @@
                             <p class="bento-desc text-gray">Step out of sandbox environments. You will construct modular interfaces, implement asynchronous optimization matrices, and handle real application state mechanisms engineered to scale smoothly under multi-user traffic profiles.</p>
                         </div>
                         <div class="bento-visual mt-4 overflow-hidden rounded-3">
-                            <img src="assets/images/coding.jpg" alt="Production Data Infrastructure Visual" class="img-fluid bento-img">
+                            <img src="../assets/images/coding.jpg" alt="Production Data Infrastructure Visual" class="img-fluid bento-img">
                         </div>
                     </div>
                 </div>
@@ -266,7 +282,7 @@
                             <p class="bento-desc text-gray">Receive verified digital documentation highlighting your performance, mastered technologies, and completed tasks. Share verifiable proof of engineering competency instantly with potential tech recruiters or academic institutions globally.</p>
                         </div>
                         <div class="bento-visual mt-4 overflow-hidden rounded-3">
-                            <img src="assets/images/ai.jpg" alt="Secure Verification Ledger Representation" class="img-fluid bento-img">
+                            <img src="../assets/images/ai.jpg" alt="Secure Verification Ledger Representation" class="img-fluid bento-img">
                         </div>
                     </div>
                 </div>
@@ -298,6 +314,7 @@
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="section-header text-start mb-4">
                         <h2 class="section-title">Baseline Technical Requirements</h2>
+                        <p class="text-pink fs-12 text-uppercase tracking-wide mb-2"><i class="fa-solid fa-circle-check"></i> All Levels Fully Complied and Validated</p>
                         <p class="section-subtitle text-start">We build real engineering systems. Candidates should have a solid foundation in these core web technologies to hit the ground running.</p>
                     </div>
                     <div class="qualifications-decor-element d-none d-lg-block position-relative">
@@ -464,39 +481,39 @@
             </div>
             
             <div class="gallery-layout-grid">
-                <div class="gallery-item item-row-span-2" data-aos="fade-up" onclick="openLightbox('assets/images/workspace.jpg')">
+                <div class="gallery-item item-row-span-2" data-aos="fade-up" onclick="openLightbox('../assets/images/workspace.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/workspace.jpg" alt="Collaborative Engineering Laboratory" class="gallery-img">
+                        <img src="../assets/images/workspace.jpg" alt="Collaborative Engineering Laboratory" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>Development Command Center</span></div>
                     </div>
                 </div>
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox('assets/images/coding.jpg')">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100" onclick="openLightbox('../assets/images/coding.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/coding.jpg" alt="Production Review Dashboard Interface" class="gallery-img">
+                        <img src="../assets/images/coding.jpg" alt="Production Review Dashboard Interface" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>Asynchronous Architecture Alignment</span></div>
                     </div>
                 </div>
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox('assets/images/gallery.jpg')">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200" onclick="openLightbox('../assets/images/gallery.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/gallery.jpg" alt="Remote Code Hackathon Session" class="gallery-img">
+                        <img src="../assets/images/gallery.jpg" alt="Remote Code Hackathon Session" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>Collaborative Sprint Hackathons</span></div>
                     </div>
                 </div>
-                <div class="gallery-item item-col-span-2" data-aos="fade-up" data-aos-delay="300" onclick="openLightbox('assets/images/ai.jpg')">
+                <div class="gallery-item item-col-span-2" data-aos="fade-up" data-aos-delay="300" onclick="openLightbox('../assets/images/ai.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/ai.jpg" alt="Advanced Neural Compute Optimization" class="gallery-img">
+                        <img src="../assets/images/ai.jpg" alt="Advanced Neural Compute Optimization" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>AI System Adaptations</span></div>
                     </div>
                 </div>
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400" onclick="openLightbox('assets/images/about.jpg')">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400" onclick="openLightbox('../assets/images/about.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/about.jpg" alt="Corporate Strategy Meetingroom" class="gallery-img">
+                        <img src="../assets/images/about.jpg" alt="Corporate Strategy Meetingroom" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>Strategic Product Ecosystem Planning</span></div>
                     </div>
                 </div>
-                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500" onclick="openLightbox('assets/images/team.jpg')">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500" onclick="openLightbox('../assets/images/team.jpg')">
                     <div class="gallery-img-container">
-                        <img src="assets/images/team.jpg" alt="Engineering Standup Sync" class="gallery-img">
+                        <img src="../assets/images/team.jpg" alt="Engineering Standup Sync" class="gallery-img">
                         <div class="gallery-overlay-caption"><span>Cross-Functional Sync Sessions</span></div>
                     </div>
                 </div>
